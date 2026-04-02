@@ -291,15 +291,14 @@ interface DrawerProps {
 - [x] Base component interfaces defined
 - [x] Accessibility requirements documented
 
-### ⚠️ In Progress
-- [ ] Contrast checker validation
-- [ ] Component implementation
-- [ ] Storybook setup
+### In progress / follow-up
+- [ ] Contrast checker validation (automated)
+- [ ] Style Dictionary / Zeplin export pipeline
+- [ ] Expanded component and accessibility coverage
 
-### ❌ Not Started
-- [ ] Zeplin/Style-Dictionary export
-- [ ] Component testing
-- [ ] Accessibility testing
+### Repository tooling
+- Storybook is configured in the parent `ui/package.json` (`storybook`, `build-storybook`).
+- Parent overview: [ui/README.md](../README.md).
 
 ## Next Steps for D02
 
@@ -313,7 +312,11 @@ interface DrawerProps {
    - Implement accessibility features
    - Add unit tests
 
-3. **Design Token Export**
-   - Set up Style Dictionary
-   - Generate CSS/SCSS tokens
-   - Create design token documentation 
+3. **Design token export**
+   - Set up Style Dictionary (or equivalent)
+   - Generate CSS / SCSS from tokens
+   - Keep this document aligned with `tokens.css` / JSON sources
+
+## License
+
+Apache License 2.0 — see [LICENSE](../../LICENSE).

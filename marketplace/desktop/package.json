@@ -34,7 +34,7 @@
     "name": "EdgePlug Team",
     "email": "team@edgeplug.com"
   },
-  "license": "MIT",
+  "license": "Apache-2.0",
   "devDependencies": {
     "@types/node": "^20.0.0",
     "@types/react": "^18.2.0",

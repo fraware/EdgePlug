@@ -63,16 +63,18 @@ add_custom_target(memory_check
     DEPENDS edgeplug_runtime
 )
 
-# Static analysis targets
+# Static analysis targets (run from build dir; paths are source-relative)
+file(GLOB EDGEPLUG_RUNTIME_C_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/*.c")
 add_custom_target(clang_tidy
     COMMAND clang-tidy --version
-    COMMAND clang-tidy src/*.c src/*.cpp --checks=*
+    COMMAND clang-tidy ${EDGEPLUG_RUNTIME_C_SOURCES}
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
     DEPENDS edgeplug_runtime
 )
 
 add_custom_target(cppcheck
     COMMAND cppcheck --version
-    COMMAND cppcheck --enable=all --std=c11 src/
+    COMMAND cppcheck --enable=all --std=c11 ${CMAKE_CURRENT_SOURCE_DIR}/src/
     DEPENDS edgeplug_runtime
 )
 

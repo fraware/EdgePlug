@@ -1,0 +1,67 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+**/dist/
+runtime/build/
+runtime/build-ci/
+runtime/build-debug/
+runtime/build-san/
+marketplace/desktop/release/
+marketplace/desktop/dist/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Coverage / test artifacts
+coverage/
+*.lcov
+.nyc_output/
+accessibility-report/
+playwright-report/
+test-results/
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json.example
+*.swp
+*.swo
+*~
+
+# Logs and temp
+*.log
+tmp/
+temp/
+.cache/
+
+# Electron / native
+*.exe
+!**/tools/**/*.exe
+
+# CMake (user-local)
+CMakeUserPresets.json
+
+# Lock backups (optional)
+package-lock.json.bak

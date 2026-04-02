@@ -40,48 +40,24 @@ target_include_directories(test_actuator PRIVATE
 )
 
 # Compiler flags for tests
-target_compile_options(test_edgeplug_runtime PRIVATE
-    -Wall
-    -Wextra
-    -Werror
-    -g
+set(_edgeplug_test_targets
+    test_edgeplug_runtime
+    test_crypto
+    test_agent_loader
+    test_hotswap
+    test_preprocess
+    test_infer
+    test_actuator
 )
-target_compile_options(test_crypto PRIVATE
-    -Wall
-    -Wextra
-    -Werror
-    -g
-)
-target_compile_options(test_agent_loader PRIVATE
-    -Wall
-    -Wextra
-    -Werror
-    -g
-)
-target_compile_options(test_hotswap PRIVATE
-    -Wall
-    -Wextra
-    -Werror
-    -g
-)
-target_compile_options(test_preprocess PRIVATE
-    -Wall
-    -Wextra
-    -Werror
-    -g
-)
-target_compile_options(test_infer PRIVATE
-    -Wall
-    -Wextra
-    -Werror
-    -g
-)
-target_compile_options(test_actuator PRIVATE
-    -Wall
-    -Wextra
-    -Werror
-    -g
-)
+if(MSVC)
+    foreach(_t IN LISTS _edgeplug_test_targets)
+        target_compile_options(${_t} PRIVATE /W3 /WX /Zi)
+    endforeach()
+else()
+    foreach(_t IN LISTS _edgeplug_test_targets)
+        target_compile_options(${_t} PRIVATE -Wall -Wextra -Werror -g)
+    endforeach()
+endif()
 
 # Run tests
 add_test(NAME EdgePlugRuntimeTest COMMAND test_edgeplug_runtime)

@@ -1,80 +1,79 @@
-# EdgePlug ML Modeling Pipeline
+# EdgePlug ML modeling pipeline
 
-machine learning pipeline for converting Keras models to CMSIS-NN binaries with strict quality gates and reproducibility guarantees.
+Machine learning pipeline for converting Keras models to CMSIS-NN-friendly artifacts with quality gates and reproducibility targets.
 
-## Overview
-
-This pipeline implements a reproducible ML workflow that converts Keras models to optimized int8 CMSIS-NN binaries under 16KB, meeting EdgePlug's stringent requirements for embedded deployment.
-
-## Quality Gates
-
-- **Precision**: ≥98% on pilot dataset
-- **Inference Time**: ≤500µs on Cortex-M4 @80MHz
-- **Model Size**: ≤16KB binary
-- **Adversarial Robustness**: DeepXplore testing with documented failure modes
-- **Reproducibility**: Double-run hash verification for identical quantized weights
-
-## Architecture
+## Repository layout (this directory)
 
 ```
 models/
-├── config/                 # Model specifications and hyperparameters
-├── data/                   # Dataset management and preprocessing
-├── training/               # Training pipeline with reproducibility
-├── quantization/           # CMSIS-NN quantization pipeline
-├── validation/             # Quality gate validation
-├── adversarial/            # DeepXplore robustness testing
-├── deployment/             # Binary generation and deployment
-└── experiments/            # Experiment tracking and results
+├── config/           # Model specifications (YAML)
+├── data/             # Dataset generation utilities
+├── training/         # Training entrypoints
+├── quantization/     # Quantization / conversion helpers
+├── adversarial/      # Robustness testing utilities
+├── tests/            # Lightweight CI tests (no full TF required)
+├── pipeline.py       # Orchestrator
+├── pyproject.toml    # Locked dependencies (uv)
+├── uv.lock           # Lockfile — commit changes with dependency bumps
+├── Dockerfile        # Reproducible Linux environment
+├── TOOLCHAIN.md      # System tools not installable via pip
+└── requirements.txt  # Legacy pip subset; prefer `uv sync`
 ```
 
-## Quick Start
+## Quality gates (targets)
+
+- Precision: high on pilot dataset (per config)
+- Inference time: within embedded budget (per target MCU)
+- Model size: within flash budget (e.g. 16KB class binaries where applicable)
+- Adversarial robustness: documented failure modes where DeepXplore-style tests are enabled
+- Reproducibility: fixed seeds and hashed artifacts where implemented in training scripts
+
+## Quick start (recommended)
 
 ```bash
-# Install dependencies
-pip install -r requirements.txt
+cd models
 
-# Run full pipeline
-python -m models.pipeline --config config/voltage_event.yaml
+# Install uv: https://github.com/astral-sh/uv
+uv sync --python 3.11
 
-# Run specific stage
-python -m models.training.train --config config/voltage_event.yaml
-python -m models.quantization.quantize --model-path models/artifacts/model.h5
-python -m models.validation.validate --binary-path models/artifacts/model.bin
+# CI-equivalent smoke tests (config YAML only)
+uv run pytest tests/ -q
 ```
 
-## Pipeline Stages
+Full ML stack (TensorFlow, ONNX, adversarial libs):
 
-### 1. Data Preparation
-- Synthetic voltage event dataset generation
-- Data augmentation and normalization
-- Train/validation/test splits with stratification
+```bash
+uv sync --python 3.11 --extra full
+```
 
-### 2. Model Training
-- Reproducible training with fixed seeds
-- Model architecture optimization for size constraints
-- Early stopping and model checkpointing
+See [TOOLCHAIN.md](TOOLCHAIN.md) for QEMU, ARM GCC, and CMake (not provided via PyPI).
 
-### 3. Quantization
-- Post-training quantization to int8
-- CMSIS-NN format conversion
-- Size optimization and validation
+## Docker
 
-### 4. Quality Validation
-- Precision testing on pilot dataset
-- Inference time measurement on target hardware
-- Binary size verification
+```bash
+docker build -t edgeplug-models:local -f models/Dockerfile models
+```
 
-### 5. Adversarial Testing
-- DeepXplore adversarial example generation
-- Robustness evaluation and failure mode documentation
-- Mitigation strategy development
+## Pipeline usage
 
-### 6. Reproducibility Verification
-- Double-run training with hash comparison
-- Deterministic quantization verification
-- Artifact integrity checks
+Run stages from the `models/` directory so imports such as `data.generator` resolve.
+
+```bash
+cd models
+uv run python pipeline.py --help
+```
+
+Individual modules (when the full environment is installed):
+
+```bash
+uv run python -m training.train --help
+uv run python -m quantization.quantize --help
+```
+
+## Continuous integration
+
+GitHub Actions (repo root) runs `uv sync --frozen --python 3.11` and `pytest tests/` for changes under `models/`. Coverage for the full TensorFlow stack is optional and can be added once a dedicated job or image is in place.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for development guidelines and quality standards. 
+See the repository root [CONTRIBUTING.md](../CONTRIBUTING.md) and [SECURITY.md](../SECURITY.md).

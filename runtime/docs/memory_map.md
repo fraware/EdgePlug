@@ -1,6 +1,8 @@
 # EdgePlug Runtime Memory Map
 
-## Memory Budget Verification
+Documentation for **target** flash and SRAM layout and verification hooks. For building and testing the runtime on a host (Linux CI), use CMake presets in the parent directory (`CMakePresets.json`, preset `ci-native`).
+
+## Memory budget verification
 
 ### Flash Memory (≤32KB)
 
@@ -22,13 +24,13 @@
 | **Actuator Buffers** | 1KB | 0x20000C00 - 0x20000FFF | Protocol buffers |
 | **Total Used** | 4KB | | **WITHIN BUDGET ✓** |
 
-## Memory Optimization Required
+## Flash layout evolution
 
-The current implementation exceeds the 32KB flash budget by 4KB. The following optimizations are required:
+Earlier iterations required tightening agent slot sizes to meet the 32KB flash budget. The layout below reflects the **reconciled** allocation.
 
-### Flash Memory Optimizations
+### Flash memory optimizations
 
-1. **Reduce Agent Slot Size**: From 16KB to 14KB each ✓
+1. **Agent slot size**: 14KB each ✓
    - Agent Slot A: 14KB (0x08000000 - 0x080037FF)
    - Agent Slot B: 14KB (0x08003800 - 0x08006FFF)
    - Runtime Stack: 2KB (0x08007000 - 0x080077FF)
