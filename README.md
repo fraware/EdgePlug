@@ -1,8 +1,17 @@
 <div align="center">
 
-<img src="asset.png" alt="EdgePlug" width="200" />
-
-# EdgePlug
+<pre>
+##############################################################################################
+#                                                                                            #
+#                           _____    _            ____  _                                    #
+#                          | ____|__| | __ _  ___|  _ \| |_   _  __ _                        #
+#                          |  _| / _` |/ _` |/ _ \ |_) | | | | |/ _` |                       #
+#                          | |__| (_| | (_| |  __/  __/| | |_| | (_| |                       #
+#                          |_____\__,_|\__, |\___|_|   |_|\__,_|\__, |                       #
+#                                      |___/                    |___/                        #
+#                                                                                            #
+##############################################################################################
+</pre>
 
 **Spec-driven ML on the factory floor.** Drop signed agents into legacy PLCs with a single firmware call—treat intelligence like any other function block, not a science project.
 
